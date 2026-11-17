@@ -1,0 +1,35 @@
+# Dependências e artefatos gerados
+node_modules/
+.next/
+.next-dev/
+out/
+dist/
+build/
+coverage/
+.turbo/
+*.tsbuildinfo
+next-env.d.ts
+
+# Ambientes, credenciais e ferramentas de hospedagem
+.env
+.env.*
+!.env.example
+!.env.*.example
+.vercel/
+.firebase/
+*firebase-adminsdk*.json
+*.pem
+*.key
+
+# Dados locais e evidências geradas
+exports/
+uploads/
+backups/
+playwright-report/
+test-results/
+*.log
+
+# Arquivos locais do sistema
+.DS_Store
+Thumbs.db
+*:Zone.Identifier

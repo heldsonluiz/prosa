@@ -1,0 +1,4 @@
+{
+  "extends": "@prosa/tooling/typescript/base.json",
+  "include": ["src/**/*.ts", "src/**/*.tsx"]
+}

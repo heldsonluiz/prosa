@@ -1,0 +1,25 @@
+{
+  "name": "prosa",
+  "version": "0.0.0",
+  "private": true,
+  "packageManager": "pnpm@12.15.0",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter \"./apps/*\" dev",
+    "dev:dex": "pnpm --filter @prosa/dex dev",
+    "dev:admin": "pnpm --filter @prosa/admin dev",
+    "build": "pnpm --filter \"./apps/*\" --workspace-concurrency=1 build",
+    "lint": "pnpm -r --if-present lint",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck"
+  },
+  "devDependencies": {
+    "eslint": "9.39.5",
+    "prettier": "3.10.1",
+    "typescript": "5.9.3"
+  }
+}

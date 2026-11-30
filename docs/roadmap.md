@@ -1,6 +1,6 @@
 # Roadmap e backlog
 
-Planejamento, sem implementação. IDs R/B preservam rastreabilidade; ordem numérica não define execução. Trabalhar por jornada: conferir origem, regra, UI e critério; extrair/adaptar, testar e registrar evidência/limitações. Não estimar data/custo sem decomposição. Stack/escopo aprovados não são escolhas abertas.
+Execução iniciada em 30/11/2026: R02 parcialmente entregue (monorepo, apps, tooling e UI-base). R01/banco, autenticação e jornadas de evento ainda não implementados. IDs R/B preservam rastreabilidade; ordem numérica não define execução. Trabalhar por jornada: conferir origem, regra, UI e critério; extrair/adaptar, testar e registrar evidência/limitações. Não estimar data/custo sem decomposição. Stack/escopo aprovados não são escolhas abertas.
 
 ## Ordem e dependências
 
@@ -69,4 +69,4 @@ R00–R02 (desenho/modelo/fundação) → R03 (setup/login/perfil/equipe) → R0
 
 **G0:** desenho implementável; **G1:** agenda integrada com R01–R03/R06; **G2:** MVP instalável com R07/R08 e R13 aplicável; **G3:** módulos selecionados; **G4:** capacidades da migração com destino explícito. R14/G5 (multi-evento) foram retirados. Concluir base não conclui suas extensões.
 
-Por entrega, registrar versão, origem/avisos, testes realmente executados, limitações e diferenças deliberadas; atualizar o estado da capacidade. G2 exige aceite explícito do responsável e controles operacionais, sem mínimo fixo de visitantes/piloto. Teste técnico, publicação e silêncio não são validação com usuários. Avaliação em UX; evidências/publicação em operação. Nenhuma entrega está marcada implementada.
+Por entrega, registrar versão, origem/avisos, testes realmente executados, limitações e diferenças deliberadas; atualizar o estado da capacidade. G2 exige aceite explícito do responsável e controles operacionais, sem mínimo fixo de visitantes/piloto. Teste técnico, publicação e silêncio não são validação com usuários. Avaliação em UX; evidências/publicação em operação. R02 está parcial; seu aceite completo ainda exige PostgreSQL e verificações de segurança/integração. As demais entregas permanecem futuras.

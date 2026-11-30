@@ -6,13 +6,15 @@ Monorepo pnpm com `apps/dex` e `apps/admin` publicáveis separadamente. `package
 
 Fluxo protegido: entrada validada → identidade → evento configurado → autorização do recurso → regra/transação → persistência. Leitura pública resolve evento/publicação/campos sem criar conta ou participação. Um ID/origem enviado pelo cliente não autoriza acesso. Instalação é singleton, não tenant; teste incompatível usa IDs inválidos ou bancos separados, sem exigir segundo evento utilizável.
 
+A fundação local já contém apps e pacotes `ui`/`tooling`; `core` e `contracts` continuam planejados até seu primeiro uso real. Build/UI-base verificados não comprovam banco, autenticação ou isolamento de sessões.
+
 ## Stack aprovada
 
 - Next.js App Router, React, TypeScript; runtime Node.js para banco, autenticação e Sharp, sem presumir Edge.
 - Tailwind, shadcn/ui, tokens semânticos, Lucide; React Hook Form/Zod.
 - PostgreSQL por Drizzle e **node-postgres (`pg`)**, migrações SQL via Drizzle Kit; SQL apenas pelo servidor. Pool de transação em runtime e conexão de migração separada conforme contratos. Postgres.js foi substituído por decisão explícita; sem Data API/híbrido para domínio.
 - Better Auth com Google e sessões persistidas no banco; sem Supabase Auth, senha ou magic link. Identidade local comum, sessões/desafios isolados por app. Integração ainda precisa de prova real.
-- Vitest, Playwright, ESLint, Prettier. Versões finais/comandos dependem da fundação executada; nenhuma dependência instalada nesta fase.
+- Vitest, Playwright, ESLint, Prettier. Versões exatas/comandos da fundação estão nos manifests/lockfile e no README; testes de domínio e integração serão adicionados com regras reais.
 - Source Sans 3 local como proposta visual inicial; Sharp para imagens estáticas. Conferir licenças de arquivos/componentes antes de incorporar.
 - Demo: dois projetos Vercel, Supabase Free PostgreSQL + Storage escolhidos separadamente, teto inicial R$0 sem upgrade/excedente autorizado. Condições/configuração/evidências em operação; não prometer gratuidade ou escala.
 

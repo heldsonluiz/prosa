@@ -1,6 +1,6 @@
 # Registro de decisões do Prosa
 
-Consolidado em 30/11/2026. Preserva resultados e motivos das ADRs 0001–0004 e Q01–Q17; substitui a cronologia repetitiva das rodadas. Fontes operacionais atuais são as indicadas abaixo. Sem código, serviços, testes ou conformidade comprovados por esta documentação.
+Consolidado em 30/11/2026. Preserva resultados e motivos das ADRs 0001–0004 e Q01–Q17; substitui a cronologia repetitiva das rodadas. Fontes operacionais atuais são as indicadas abaixo. A documentação registra decisões; evidências de implementação parcial estão no README/roadmap, sem declarar serviços externos ou conformidade comprovada.
 
 ## Decisões vigentes
 
@@ -22,4 +22,4 @@ Consolidado em 30/11/2026. Preserva resultados e motivos das ADRs 0001–0004 e 
 
 Produto/regras em [escopo](../product/scope.md) e [acesso](../product/access-and-participation.md); ferramentas/contratos em arquitetura; execução/validação em roadmap, UX e operação; origem em migração. Detalhes desses documentos concretizam as decisões acima, não reabrem stack ou escopo. Divergência requer correção explícita na fonte e aceites, não precedência por data.
 
-Fatos de implantação (contas, DNS, callbacks, região/contratos, backup privado e quotas), versões/comandos executáveis, testes e eventual avaliação externa são futuros. Não há seleção de ferramenta em aberto; políticas dos módulos opcionais serão decididas na respectiva entrega. A documentação autoriza somente trabalho documental nesta etapa.
+Fatos de implantação externa (contas, DNS, callbacks, região/contratos, backup privado e quotas), testes das jornadas e eventual avaliação externa são futuros. Versões e comandos da fundação local estão nos manifests/README. Não há seleção de ferramenta em aberto; políticas dos módulos opcionais serão decididas na respectiva entrega. Implementação incremental foi autorizada explicitamente em 30/11/2026; começar pela fundação local e explicar cada etapa para nível júnior. Essa autorização não publica branch, provisiona serviços ou faz deploy automaticamente.

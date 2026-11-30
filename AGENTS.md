@@ -2,7 +2,7 @@
 
 ## Escopo e autorização
 
-- Etapa vigente: **somente documentação**. Não implementar, instalar dependências, iniciar serviços, provisionar, publicar ou copiar pastas temporárias de código por consequência de decisões documentais.
+- Etapa vigente: **implementação incremental autorizada em 30/11/2026**. Explicar cada etapa para um profissional júnior: objetivo, responsabilidades, arquivos, fluxo, motivos e validação. Instalação de dependências e execução local fazem parte da etapa solicitada; serviços externos, dados reais, deploy, commit/push/PR continuam exigindo tarefa correspondente. Não copiar pastas temporárias de código de tentativas anteriores.
 - Ler o [README](README.md), [produto](docs/product/scope.md), [roadmap](docs/roadmap.md) e [decisões](docs/decisions/0003-open-source-single-event-mvp.md). Dex/Admin no mesmo monorepo; um evento por instalação independente, sem evolução multi-evento ou site institucional.
 - Stack e escopo aprovados não são perguntas abertas. Respeitar instruções explícitas posteriores do usuário. Agrupar apenas dúvidas reais, explicar impactos e não exigir confirmação de escolhas já aceitas.
 
@@ -33,4 +33,4 @@ Se autenticação, permissão, proteção do repositório ou falha de verificaç
 - Antes de escrita operacional futura, exigir ambiente/destino explícito e conferir instalação, banco, evento e recurso; reler o resultado. Nunca deduzir produção pela configuração local.
 - Não copiar credenciais, ambientes, IDs de serviços, marca, perfis, exports ou dados reais do legado. Usar fixtures sintéticas e serviços independentes; nenhuma migração operacional de dados está autorizada.
 - Preservar MIT/avisos e conferir procedência por capacidade, conforme migração. O guia base continua agnóstico; tecnologias pertencem à arquitetura.
-- Nesta fase, verificar links, consistência e formatação. Não apresentar testes da aplicação, infraestrutura ativa ou conformidade jurídica integral sem evidência.
+- Verificar formatação, tipos, lint, builds e testes pertinentes à etapa. Registrar o que foi executado e o que permanece futuro; não apresentar infraestrutura ativa ou conformidade jurídica integral sem evidência.

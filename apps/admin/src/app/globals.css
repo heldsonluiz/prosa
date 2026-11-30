@@ -1,0 +1,5 @@
+@import "tailwindcss";
+@import "@prosa/ui/styles.css";
+
+/* Inclui os componentes fora desta aplicação na geração das classes. */
+@source "../../../../packages/ui/src";

@@ -1,59 +1,50 @@
-# Arquitetura
+# Arquitetura, stack e segurança
 
-## Decisão aceita
+## Estrutura e fronteiras
 
-Um monorepo contém duas aplicações independentes de interface e um núcleo compartilhado. Dex e Admin integram um único produto SaaS e precisam evoluir com compatibilidade entre si.
+Monorepo pnpm com `apps/dex` e `apps/admin` publicáveis separadamente. `packages/contracts` expõe entradas/saídas/validações públicas; `core` contém regras e persistência de servidor; `ui` compartilha primitivas/tokens; `tooling` existe apenas quando houver configuração realmente compartilhada. Não criar pacotes vazios, microserviços ou catálogo de adaptadores. Apps não importam internos entre si; contratos/UI não importam credenciais, drivers ou infraestrutura privilegiada.
 
-## Organização proposta
+Fluxo protegido: entrada validada → identidade → evento configurado → autorização do recurso → regra/transação → persistência. Leitura pública resolve evento/publicação/campos sem criar conta ou participação. Um ID/origem enviado pelo cliente não autoriza acesso. Instalação é singleton, não tenant; teste incompatível usa IDs inválidos ou bancos separados, sem exigir segundo evento utilizável.
 
-```text
-apps/dex       ──┐
-                ├── packages/contracts
-apps/admin     ──┤
-                ├── packages/ui
-                └── packages/core ── infraestrutura e persistência
+## Stack aprovada
 
-packages/tooling ── configurações de desenvolvimento das aplicações e pacotes
-```
+- Next.js App Router, React, TypeScript; runtime Node.js para banco, autenticação e Sharp, sem presumir Edge.
+- Tailwind, shadcn/ui, tokens semânticos, Lucide; React Hook Form/Zod.
+- PostgreSQL por Drizzle e **node-postgres (`pg`)**, migrações SQL via Drizzle Kit; SQL apenas pelo servidor. Pool de transação em runtime e conexão de migração separada conforme contratos. Postgres.js foi substituído por decisão explícita; sem Data API/híbrido para domínio.
+- Better Auth com Google e sessões persistidas no banco; sem Supabase Auth, senha ou magic link. Identidade local comum, sessões/desafios isolados por app. Integração ainda precisa de prova real.
+- Vitest, Playwright, ESLint, Prettier. Versões finais/comandos dependem da fundação executada; nenhuma dependência instalada nesta fase.
+- Source Sans 3 local como proposta visual inicial; Sharp para imagens estáticas. Conferir licenças de arquivos/componentes antes de incorporar.
+- Demo: dois projetos Vercel, Supabase Free PostgreSQL + Storage escolhidos separadamente, teto inicial R$0 sem upgrade/excedente autorizado. Condições/configuração/evidências em operação; não prometer gratuidade ou escala.
 
-- **contracts:** schemas, entradas, respostas e tipos compartilhados, sem dependências de servidor ou interface.
-- **core:** regras e serviços de domínio, autorização, resolução de contexto e adaptadores de persistência. Separar entradas seguras para cliente de código exclusivo do servidor; o núcleo não deve virar um único módulo que exponha toda a infraestrutura.
-- **ui:** primitivas e tokens necessários às duas aplicações. Layouts completos e fluxos particulares permanecem em cada app. Não compartilhar elementos apenas por semelhança superficial.
-- **tooling:** configurações compatíveis de tipos, lint e formatação, quando houver configuração suficiente para justificar o pacote.
+## Identidade e conceitos
 
-A separação interna de adaptadores de dados em um pacote adicional poderá ocorrer quando for útil. Não criar pacotes vazios ou uma estrutura extensa antecipadamente.
+**Conta** autentica localmente pelo provedor; **participação** habilita interações; **vínculo de equipe** concede papel/escopo administrativo. Nenhum concede os outros por consequência. Perfil de networking pertence à participação; identificação mínima da equipe é separada. **Evento** representa uma edição com ID estável. **Empresa** representa um único estande/unidade de visita, não organização cliente; patrocinador de módulo futuro não é automaticamente o mesmo conceito. **Sala** é espaço físico; **trilha** é tema independente. Histórico contextual confirma operações, não cria auditoria genérica.
 
-## Fluxo de operação
+Cada instalação resolve um único evento e serviços próprios. URLs `app.<domínio>` e `admin.<domínio>` não significam cookie ou sessão compartilhados; domínio principal pode servir site externo. Nova edição exige instalação distinta; atualização dos dois apps exige compatibilidade de contratos/schema, não deploy atômico.
 
-```text
-Tela → Action/Handler → Contrato validado → Autorização e regras → Persistência
-```
+## Segurança verificável
 
-No servidor, resolver identidade, organização, evento e permissões antes de consultar ou alterar dados. Regras críticas de consistência devem ser verificadas também no momento da gravação.
+- Autorizar cada consulta/mutação no servidor, inclusive papéis, participação/prazo, evento, módulo e referências; revalidar no commit. Ocultar controles, robots e CORS não substituem autorização.
+- SQL parametrizado, permissões mínimas, constraints/transações, TLS e migração controlada. Não expor Data API de tabelas de domínio nem credenciais no bundle, logs, Git ou exemplos.
+- Sessões, OAuth/callbacks, CSRF, origem/retorno permitido, cookie host-only e revogação seguem contratos. Manutenção de conta não exige adesão/novos aceites; primeiro login público nunca promove. Último Admin é protegido sob concorrência.
+- Respostas públicas excluem campos internos; privadas usam `no-store` e autorização também de arquivos/caches. Não incluir contato privado oculto no payload. Logs/erros não revelam SQL, stack, token, formulário ou identidade; devolver código de suporte.
+- Upload confere bytes/tipo/dimensões, processamento e recurso; SSRF é impedido na importação da foto Google. Scanner não abre/busca URLs arbitrárias. Protocolos institucionais permitidos, sem HTML/scripts de usuário.
+- Headers/CSP compatíveis com Next.js, anti-embedding, `nosniff`, referência sem vazamento e câmera apenas no scanner. HTTPS real antes de HSTS, sem preload/subdomínios amplos por omissão. Regras exatas em contratos; funcionamento exige ensaio.
+- Exclusão e revogação seguem matriz de escopo; snapshots substituídos não autorizam acesso público. Backup não pode restaurar privilégios, participação vencida ou QR substituído. Configuração antes de qualquer tarefa e releitura após escrita.
+- Rate limits precisam funcionar entre instâncias e respeitar IP compartilhado, sem arquivo permanente de identidade. Limites/testes em operação. Sem analytics/rastreador opcional por consequência da hospedagem.
 
-Compartilhar schemas não é suficiente: os dois apps devem usar as mesmas regras para modificar o mesmo domínio. Não duplicar implementações de autorização e invariantes em cada aplicação.
+## Referências de componentes
 
-## Fronteiras
+As referências indicadas pelo responsável são opções para casos úteis, não dependências aprovadas em conjunto:
 
-- Uma aplicação não importa código interno da outra.
-- Pacotes compartilhados não dependem das aplicações.
-- Contratos e UI não importam Firebase Admin nem segredos.
-- Código de servidor usa uma barreira explícita, como `server-only`.
-- Respostas entregam somente os campos necessários e autorizados.
-- A existência do monorepo não cria uma sessão compartilhada automaticamente.
+- [Spell UI](https://spell.sh/docs/introduction)
+- [Magic UI](https://magicui.design/)
+- [Aceternity UI](https://ui.aceternity.com/)
+- [React Bits](https://www.reactbits.dev/)
+- [Kokonut UI](https://kokonutui.com/)
+- [Motion Primitives](https://motion-primitives.com/docs)
+- [Fancy Components](https://www.fancycomponents.dev/docs/introduction)
 
-## Distribuição e operação
+Avaliar licença, teclado/leitor de tela, contraste, movimento reduzido, custo/bundle e compatibilidade com a UI base antes de incorporar. Motion Primitives é primeira referência para transições discretas; as demais servem a interações pontuais, sem antecipar gamificação ou estética decorativa. Não usar vários kits para resolver o mesmo componente.
 
-**Aceito:** o cliente recebe o produto com Dex e Admin disponíveis e compatíveis.
-
-**Proposta:** manter aplicações Next.js separadas e planejar a publicação coordenada. A escolha de domínios, de projetos de hospedagem e de autenticação entre aplicações permanece em aberto.
-
-Mesmo com publicação coordenada, uma aplicação pode atualizar antes da outra. Contratos e alterações de persistência devem suportar a janela de transição. Não assumir deploy atômico entre aplicações nem entre código e banco.
-
-A identidade configurável não deve exigir um novo deployment por organização no modelo SaaS compartilhado. A estratégia física de isolamento da infraestrutura será escolhida antes de provisionar os ambientes.
-
-## Escala e complexidade
-
-Começar com serviços compartilhados executados no servidor das aplicações, se atenderem aos requisitos definidos. Não criar uma API independente, microserviços, filas ou serviços extras sem identificar sua finalidade, dono e necessidade operacional.
-
-Definir desde o início testes de isolamento e separação de contexto; otimizações de cache e orquestração avançada de builds podem acompanhar necessidades observadas.
+Detalhamento obrigatório em [contratos técnicos](implementation-contracts.md); comportamento em acesso; critérios de liberação em operação.

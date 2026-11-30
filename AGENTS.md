@@ -1,41 +1,36 @@
 # Instruções de trabalho — Prosa
 
-## Contexto
+## Escopo e autorização
 
-Leia o [README](README.md), a [documentação](docs/README.md), o [roadmap](docs/roadmap.md) e a [decisão inicial](docs/decisions/0001-product-and-repository.md) antes de implementar. O repositório está na fase de documentação; não presuma que aplicações, dependências ou infraestrutura já estejam disponíveis.
+- Etapa vigente: **somente documentação**. Não implementar, instalar dependências, iniciar serviços, provisionar, publicar ou copiar pastas temporárias de código por consequência de decisões documentais.
+- Ler o [README](README.md), [produto](docs/product/scope.md), [roadmap](docs/roadmap.md) e [decisões](docs/decisions/0003-open-source-single-event-mvp.md). Dex/Admin no mesmo monorepo; um evento por instalação independente, sem evolução multi-evento ou site institucional.
+- Stack e escopo aprovados não são perguntas abertas. Respeitar instruções explícitas posteriores do usuário. Agrupar apenas dúvidas reais, explicar impactos e não exigir confirmação de escolhas já aceitas.
 
-O produto atual contém apenas Prosa Dex e Prosa Admin. Não adicionar site público, construtor de sites, cobrança automática ou infraestrutura dedicada por cliente como efeito colateral de outra tarefa.
+## Fontes e manutenção
 
-## Decisões e documentos
+Regras: acesso e participação; técnica: contratos; estrutura/ferramentas: arquitetura; UI: UX; evidências/configuração: operação. O README é o único índice. Atualizar a seção responsável e seus aceites, sem duplicar políticas, manter apêndices de correção ou tratar a data mais recente como substituição automática de uma decisão.
 
-- Distinguir decisão aceita, proposta técnica e questão em aberto. Não converter uma proposta em requisito sem registrar a decisão correspondente.
-- O [guia base](docs/project-base.md) é agnóstico e define critérios gerais. A [stack](docs/architecture/stack.md) registra as escolhas específicas do Prosa.
-- Escrever documentação e textos de interface em português brasileiro; usar identificadores de código e mensagens de commit consistentes com as convenções adotadas.
-- Manter links relativos válidos e atualizar o índice quando novos documentos forem adicionados.
-- Não registrar funcionalidades como implementadas antes de existirem e serem verificadas.
+Escrever em português brasileiro. Manter links válidos e separar especificação de execução, teste interno de avaliação externa, arquivo local de commit/push/publicação. Não inventar comandos: documentá-los quando existirem e forem verificados. Preservar IDs Q/R/B/F/U onde usados para rastreabilidade.
 
-## Arquitetura e segurança
+## Publicar uma branch
 
-- Dex e Admin são aplicações distintas do mesmo produto. Compartilhar contratos e regras, sem importar uma aplicação dentro da outra.
-- Manter código de infraestrutura privilegiada exclusivamente no servidor; pacotes de interface e contratos públicos não devem importar segredos ou módulos administrativos de persistência.
-- Autenticação não substitui autorização. Resolver organização e evento a partir de contexto validado e verificar pertencimento e permissões em cada operação.
-- Nunca confiar em um identificador de organização recebido do cliente sem verificar autorização.
-- Não presumir que monorepo implique sessões compartilhadas, atualizações simultâneas ou isolamento automático de dados.
-- Não criar um fork do produto para cada cliente; personalização deve usar parâmetros e recursos permitidos pelo produto.
+Pedido explícito para “publicar uma branch” autoriza preparar commits, fazer push e criar/atualizar PR conforme o fluxo abaixo; não significa deploy, merge ou publicação de release. Não executar esse fluxo apenas por registrar a regra ou concluir uma alteração local.
 
-## Dados, ambientes e origem do código
+1. Conferir branch, alterações staged/unstaged, remoto e escopo solicitado. Se estiver na `main`, criar uma branch antes dos commits, preservando as alterações locais. Padrão: `<tipo>/<resumo-em-kebab-case>`, com tipos `feat`, `fix`, `docs`, `infra`, `refactor`, `test` ou `chore`; exemplo: `docs/consolidar-documentacao`. Se já estiver em uma branch de trabalho adequada, reutilizá-la; não criar outra por rotina. Usar nome livre e descritivo, sem sobrescrever branch existente.
+2. Revisar o diff e executar as verificações pertinentes. Separar alterações em commits coesos por escopo/finalidade, incluindo partes de arquivo quando necessário. Inspecionar o índice existente e não incluir mudanças alheias ao pedido por estarem staged. Cada commit deve ser revisável; usar `<tipo>(<escopo>): <resumo>` ou `<tipo>: <resumo>`, com resumo objetivo. Não misturar correção, funcionalidade, infraestrutura e documentação independentes em um commit genérico.
+3. Criar os commits e conferir seu conteúdo; fazer push da branch com upstream quando necessário. Não fazer push direto na `main`, force-push ou reescrever histórico por consequência desse pedido.
+4. Consultar PRs abertos da mesma branch de origem e repositório. Se houver, atualizar o PR existente; se não houver, abrir um PR para `main`, salvo base diferente já definida pela tarefa. Não duplicar PR nem tratar PR fechado/mesclado como aberto.
+5. Dar ao PR título e descrição que representem o estado final: problema/objetivo, alterações relevantes, validação realmente executada e limitações materiais. Reescrever a descrição quando o escopo mudar, preservando o conteúdo útil e a intenção do template do repositório. Não relatar tentativas abandonadas ou testes não realizados como resultados.
+6. Classificar o PR pelo propósito predominante das alterações, sem usar apenas quantidade de linhas: funcionalidade → `feature`, documentação → `docs`, correção → `bug`, infraestrutura → `infra`; para outros casos, usar a classificação equivalente (`refactor`, `test`, `chore`). Consultar os labels existentes e usar o correspondente; se não existir equivalente, criar o label necessário à classificação solicitada. Ajustar labels de tipo anteriores que se tornaram incorretos, preservando labels de outros assuntos.
+7. Atribuir o PR a **Heldson Luiz (`heldsonluiz`)**. Assignee não é solicitação de review. Conferir remoto, branch/base, commits publicados, PR aberto/atualizado, classificação e atribuição; devolver o link do PR e resumir validação/limitações.
 
-- Não copiar arquivos de ambiente, credenciais, IDs de serviços, dados reais ou exports dos projetos de origem.
-- Não apontar o Prosa para projetos de banco, autenticação ou armazenamento do DevFest ou de outros produtos existentes.
-- Ainda não há ambiente de produção, projeto Firebase ou domínio do Prosa definido. Não inventar destinos para operações.
-- Antes de qualquer escrita operacional, exigir ambiente e destino explícitos e verificar organização, evento e recurso resolvido. Após gravar, reler no mesmo escopo e conferir o resultado.
-- Não migrar nem apagar dados de sistemas existentes sem uma tarefa específica autorizando essa operação.
-- Usar exemplos e fixtures sintéticos. Não incluir dados pessoais, segredos, dumps ou exports em commits, logs ou documentação.
+Se autenticação, permissão, proteção do repositório ou falha de verificação impedir uma etapa, explicar precisamente o que foi concluído e o que falta. Não afirmar publicação concluída com push/PR/atribuição ausentes, nem contornar proteções para cumprir o fluxo.
 
-## Fluxo de trabalho
+## Proteções de trabalho
 
-- Inspecionar branch, alterações e instruções existentes antes de editar; preservar trabalho fora do escopo.
-- Fazer entregas pequenas e revisáveis; atualizar documentação quando mudar regras, contratos ou permissões.
-- Executar verificações proporcionais à mudança. Nesta fase documental, conferir formatação, links internos e consistência; não há testes de aplicação configurados.
-- Não inventar comandos de instalação, teste ou publicação. Documentá-los quando forem efetivamente criados e validados.
-- Registrar limitações e falhas de validação com precisão. Diferenciar resultado local, commit, push e publicação.
+- Inspecionar branch/alterações e preservar trabalho fora do escopo; não alterar índice, fazer commit ou push sem instrução correspondente.
+- Servidor valida identidade, único evento, permissões, referências e estado. Contratos/UI não importam segredos nem código privilegiado; apps não importam internos entre si. Não adotar Firebase, Supabase Auth ou Data API por consequência da escolha de Storage/banco.
+- Antes de escrita operacional futura, exigir ambiente/destino explícito e conferir instalação, banco, evento e recurso; reler o resultado. Nunca deduzir produção pela configuração local.
+- Não copiar credenciais, ambientes, IDs de serviços, marca, perfis, exports ou dados reais do legado. Usar fixtures sintéticas e serviços independentes; nenhuma migração operacional de dados está autorizada.
+- Preservar MIT/avisos e conferir procedência por capacidade, conforme migração. O guia base continua agnóstico; tecnologias pertencem à arquitetura.
+- Nesta fase, verificar links, consistência e formatação. Não apresentar testes da aplicação, infraestrutura ativa ou conformidade jurídica integral sem evidência.

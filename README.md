@@ -1,55 +1,28 @@
 # Prosa
 
-Plataforma SaaS para comunidades e eventos, formada pelo **Prosa Dex**, aplicativo do participante, e pelo **Prosa Admin**, painel de gestão. Organizações podem configurar sua identidade e operar eventos em uma base comum de produto.
+Produto de código aberto para comunidades e eventos de tecnologia: **Dex** para participantes e **Admin** para gestão, no mesmo monorepo. Um evento por instalação independente, com domínio, serviços, credenciais, equipe e dados próprios. Nova edição exige nova instalação; não há multi-evento, gestão central ou conta global.
 
-**Estado atual:** inicialização do repositório e documentação. As aplicações, os pacotes compartilhados, os ambientes e os pipelines ainda não foram criados. Não há instalação de dependências nem comandos de execução disponíveis nesta etapa.
+**Estado:** somente documentação. Não há aplicações, dependências, serviços, testes ou comandos de instalação disponíveis. A redução documental de 30/11/2026 preserva decisões e casos aprovados; não autoriza implementação ou publicação.
 
-## O que foi definido
+## Ler conforme a tarefa
 
-- Dex e Admin compõem o produto e são distribuídos juntos, com versões compatíveis.
-- As duas aplicações ficam neste monorepo e compartilham contratos e regras de negócio.
-- O produto será oferecido como serviço operado pela Prosa, com identidade configurável por organização e evento.
-- Organizações e eventos precisam ter dados e permissões isolados.
-- O usuário tem uma identidade própria, separada de sua participação em cada evento.
-- A base tecnológica segue a Pokédex atual, conforme a [stack](docs/architecture/stack.md).
-- Site público, construtor de sites e integrações com sites de clientes estão fora do escopo atual.
+| Assunto                                     | Fonte responsável                                                                                   |
+| ------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| Objetivo, público e limites                 | [Produto](docs/product/scope.md)                                                                    |
+| Regras de entrada, equipe e interações      | [Acesso e participação](docs/product/access-and-participation.md)                                   |
+| Estrutura, stack e fronteiras de segurança  | [Arquitetura](docs/architecture/overview.md)                                                        |
+| Persistência, concorrência e limpeza        | [Contratos técnicos](docs/architecture/implementation-contracts.md)                                 |
+| Telas, acessibilidade e avaliação           | [UX](docs/ux/mvp-wireframes.md)                                                                     |
+| Ordem de entrega e aceites                  | [Roadmap e backlog](docs/roadmap.md)                                                                |
+| Instalação, demo e evidências de publicação | [Operação](docs/operations/readiness.md)                                                            |
+| Textos da futura aplicação                  | [Privacidade](docs/operations/privacy-demo-draft.md), [termos](docs/operations/terms-demo-draft.md) |
+| Legado, achados, origem e licenças          | [Migração](docs/migration/legacy-map.md)                                                            |
+| Decisões e motivos                          | [Registro de decisões](docs/decisions/0003-open-source-single-event-mvp.md)                         |
 
-## Documentação
+[AGENTS.md](AGENTS.md) contém instruções de trabalho. O [guia base](docs/project-base.md) é referência opcional, agnóstica e reutilizável; não acrescenta funcionalidades ao Prosa.
 
-Comece pelo [índice de documentação](docs/README.md).
+A regra completa pertence à sua fonte; roadmap verifica e UX apresenta, sem recriar políticas. Alterações aceitas atualizam a fonte e os critérios afetados. Distinguir **decidido**, **proposto**, **implementado com evidência**, **validado com usuários** e **histórico**. Nenhuma evidência futura pode ser declarada concluída por existir documentação. Não há pendência de escolha da stack; configuração real, testes, avaliação e aceite continuam futuros.
 
-1. [Visão do produto](docs/product/vision.md)
-2. [Escopo e funcionalidades](docs/product/scope.md)
-3. [Arquitetura](docs/architecture/overview.md)
-4. [Stack e ferramentas](docs/architecture/stack.md)
-5. [Modelo de domínio](docs/architecture/domain.md)
-6. [Segurança e ambientes](docs/architecture/security.md)
-7. [Decisão inicial](docs/decisions/0001-product-and-repository.md)
-8. [Questões em aberto](docs/decisions/open-questions.md)
-9. [Roadmap](docs/roadmap.md)
-10. [Guia base para novos projetos](docs/project-base.md)
+## Licença
 
-As instruções de trabalho estão em [AGENTS.md](AGENTS.md).
-
-## Estrutura planejada
-
-```text
-prosa/
-├── apps/
-│   ├── dex/           # Participação, descoberta e interação
-│   └── admin/         # Gestão de organizações e eventos
-├── packages/
-│   ├── contracts/     # Validação e contratos compartilhados
-│   ├── core/          # Regras, permissões e acesso a dados
-│   ├── ui/            # Primitivas e tokens de interface
-│   └── tooling/       # Configurações de desenvolvimento
-└── docs/
-```
-
-`apps/` e `packages/` são uma proposta de organização para a implementação; ainda não existem. Criar somente os diretórios e pacotes necessários a cada entrega.
-
-## Origem e limites
-
-O produto aproveita conhecimentos e funcionalidades da Pokédex e do painel do DevFest Triângulo. A extração deve generalizar regras e preservar testes úteis, sem transportar marca, dados pessoais, credenciais, configurações de produção ou dependência operacional dos projetos de origem.
-
-Este repositório não executa migrações nem altera os sistemas existentes. Não há licença de distribuição definida nesta etapa; isso deve ser decidido antes de reutilizar código sujeito a condições de licenciamento ou distribuir o produto.
+[MIT](LICENSE), preservando avisos de terceiros. O projeto adapta capacidades da Pokédex e do painel do DevFest por partes; não migra o site público, dados reais, marcas ou credenciais. Conferir procedência antes de extrair.

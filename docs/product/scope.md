@@ -1,48 +1,31 @@
-# Escopo e funcionalidades
+# Produto e escopo
 
-## Limite atual
+## Objetivo e público
 
-O produto é composto somente por **Prosa Dex** e **Prosa Admin**. O trabalho atual neste repositório é documental; os módulos abaixo são candidatos à implementação e não funcionalidades já disponíveis.
+Prosa promove participação, descoberta e relacionamentos em comunidades/eventos de tecnologia. Participantes consultam a programação, conhecem pessoas e visitam empresas; organizadores preparam e acompanham pelo Admin. É um projeto de portfólio que deve conseguir operar em produção, não somente demonstrar telas.
 
-## Responsabilidades
+Produto aberto MIT: um evento por instalação independente com domínio, Dex/Admin, banco, arquivos, Google e equipe próprios. Responsável pela instalação configura serviços e primeiro Admin; pode ser também organizador ou participante, com vínculos separados. Não há piloto real ou data comprometida.
 
-| Prosa Dex                                           | Prosa Admin                                   |
-| --------------------------------------------------- | --------------------------------------------- |
-| Acesso e participação em eventos                    | Configuração da organização e dos eventos     |
-| Perfil e preferências de participação               | Equipe, vínculos e permissões                 |
-| Programação, palestras e comunicados                | Cadastro e publicação de conteúdo             |
-| Atividades, QR Codes e progresso                    | Configuração e acompanhamento de atividades   |
-| Networking e contatos autorizados                   | Gestão de empresas, missões e recompensas     |
-| Passaporte, tickets e histórico, quando habilitados | Relatórios, auditoria e operações autorizadas |
+## MVP
 
-As funcionalidades existentes na Pokédex e no painel são referência de domínio, não obrigação de reproduzir todo o legado na primeira versão.
+- **Dex:** consulta pública de agenda/empresas; Google e perfil mínimo; QR pessoal, conexões e preferência de e-mail; visitas por QR de estande; consulta do próprio resultado; conta/privacidade, ajuda por e-mail, termos e exclusão.
+- **Admin:** primeiro acesso controlado, convites/gestão de equipe; configuração de evento/cores; rascunho/publicação de agenda e empresas; QR de empresa; resultados autorizados, correções e encerramento.
+- Admin e Editor têm poderes distintos. Sponsor só será entregue com missões, restrito à validação de missões da empresa vinculada.
+- Nome é obrigatório; foto, empresa, cargo e interesses são opcionais. Imagens limitadas a foto de participante/palestrante e logo de empresa. E-mail e informações privadas não se tornam públicos por upload ou login.
+- Online com recuperação de falhas: sem mutações offline, fila, cache dedicado para consulta offline ou PWA. Preservar conteúdo já carregado como anterior quando a atualização falhar; não anunciar sucesso sem servidor.
 
-## Primeira entrega funcional proposta
+Regras completas em [acesso e participação](access-and-participation.md); contratos técnicos especificam a execução. Primeira integração: Admin publica uma atividade, visitante consulta na Dex sem login ou criação de participação. Visita/conexão não comprova presença física nem concede consentimento comercial.
 
-Uma fatia completa que permita:
+## Depois do MVP
 
-1. Provisionar uma organização de teste com identidade configurada.
-2. Vincular uma pessoa gestora a essa organização.
-3. Criar um evento e cadastrar/publicar uma atividade simples pelo Admin.
-4. Uma pessoa participante acessar o evento na Dex.
-5. Exibir a atividade publicada, registrar uma interação autorizada e consultar o resultado no Admin.
-6. Demonstrar que usuários de outra organização não conseguem acessar nem alterar esses dados.
+Módulos internos opcionais: missões QR/humanas/automáticas, tags/quizzes, XP/progressão, avaliações/avisos, passaporte/conquistas, tickets/resgates, sorteios/telão, análises/exportações e push/PWA. Habilitar exige módulo implementado, regras próprias e autorização no servidor; não basta ocultar menu. Não antecipar schema ou engine de plugins. Economia/premiação não bloqueiam a experiência base. Cobertura e dependências no roadmap/migração.
 
-O tipo concreto de atividade, o mecanismo de acesso ao evento e o fluxo de vínculo serão decididos antes dessa implementação. O desenho deve evitar que os primeiros testes dependam de todos os tipos de missão e recompensa.
+## Fora do plano atual
 
-## Evolução proposta
+Multi-evento, organizações, quotas, cobrança, marketplace, super admin, seletor de evento, conta global, site institucional/construtor/APIs para site, white label completo ou troca de marca, apps nativos e plugins externos. Personalização inicial é de cores acessíveis. Fora do MVP: senha/reset/magic link, convite obrigatório de participante, validação de ingresso, suspensão/bloqueio pelo painel, capas/banners e novas superfícies de upload. Analytics/cookies opcionais, landing page ou página de obrigado não entram pelo guia base.
 
-Depois de validar essa fatia, priorizar programação, empresas/visitas, missões, networking, gamificação, recompensas, notificações e relatórios conforme necessidade dos pilotos. Cada módulo precisa de escopo, permissões, estados e critérios de aceite próprios.
+Outra edição recebe instalação nova; sem reset/reabertura, troca de evento ou transferência automática de pessoas/históricos. Migração de dados reais, substituição do legado e provisionamento não estão autorizados nesta etapa.
 
-Reaproveitar regras e testes comprovados onde forem adequados. Não importar configurações, saldos, categorias, permissões ou pontuações de uma edição do DevFest como padrões universais.
+## Resultado e aceite
 
-## Fora do escopo inicial
-
-- Site público, construtor de sites, templates de landing pages e APIs para sites de clientes.
-- Migração de dados ou substituição operacional dos projetos atuais.
-- Código diferente por organização ou execução de código fornecido pelo cliente.
-- Instalações dedicadas e distribuição para infraestrutura de clientes.
-- Contratação sem assistência, cobrança automática e matriz extensa de planos.
-- Aplicativos nativos, marketplace e suporte a outras tecnologias de frontend.
-
-Páginas de acesso, privacidade, termos e ajuda necessárias à Dex e ao Admin continuam dentro do produto; não constituem um terceiro site.
+Priorizar instalação reproduzível, publicação verificável, orientação por agenda/local, reencontro de conexões e resultado recuperável sem duplicar efeitos. Compreensão de compartilhamento, acessibilidade e operação mobile fazem parte de cada jornada. Aceite exige evidências dos fluxos essenciais e aprovação explícita do responsável; não há mínimo de visitantes ou piloto obrigatório. Método em UX e critérios em operação; não inferir sucesso de silêncio ou quantidade de logins.

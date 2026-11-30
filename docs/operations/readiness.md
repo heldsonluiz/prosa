@@ -2,7 +2,7 @@
 
 ## Estado
 
-**Especificação documental consolidada em 30/11/2026.** Procedimentos, critérios e responsabilidades definidos; implantação, contratos efetivos e evidências reais continuam sem execução. As condições de fornecedores nesta seção registram consulta documental datada, sem conta/configuração existentes.
+**Especificação documental consolidada em 30/11/2026.** Procedimentos, critérios e responsabilidades definidos; implantação externa, contratos efetivos e evidências de produção continuam sem execução. A fundação local tem lint/tipos/builds e conferência HTTP registrados no README; não satisfaz por si os gates abaixo. As condições de fornecedores nesta seção registram consulta documental datada, sem conta/configuração existentes.
 
 Plano operacional derivado de C1, datado de 29/11/2026. Não é infraestrutura criada, runbook executável ou autorização para publicar. O [contrato técnico](../architecture/implementation-contracts.md) define os mecanismos; este documento reúne a configuração, os procedimentos e as evidências necessárias. O objetivo desta lista é substituir pendências vagas por evidências verificáveis, sem afirmar que estão concluídas.
 
@@ -135,7 +135,7 @@ Usar a matriz de finalidade da política para conferir necessidade, hipóteses j
 | -------- | ------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
 | G-DB     | Migrações/role/pool e concorrência; marco estatístico fixado na primeira adesão                                           | Não executado                                                                           |
 | G-AUTH   | Google, isolamento por app, manutenção sem adesão/novos aceites, sessões por escopo, último Admin e convites concorrentes | Não executado                                                                           |
-| G-UX     | Componentes, contraste, teclado, texto ampliado, câmera e manutenção sem barreiras de participação                        | Wireframes textuais preparados; teste não executado                                     |
+| G-UX     | Componentes, contraste, teclado, texto ampliado, câmera e manutenção sem barreiras de participação                        | UI-base conferida por HTTP; contraste/teclado/câmera das jornadas ainda não verificados |
 | G-AGENDA | Publicação de agenda e ficha/logo de empresa, conflitos/fuso e revisão concorrente                                        | Não executado                                                                           |
 | G-QR     | Expiração/rotação na confirmação, reenvio e encerramento concorrente; correção por ocorrência                             | Não executado                                                                           |
 | G-FILES  | Validação, rascunho/vigente/privado, substituição, vencimento de diagnóstico e limpeza por referência                     | Não executado                                                                           |
